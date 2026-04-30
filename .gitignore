@@ -1,0 +1,21 @@
+# Environment & credentials
+.env
+credentials.json
+token.json
+
+# Claude Code settings
+.claude/
+
+# Temporary files
+.tmp/
+temporary screenshots/
+
+# Large binary files
+screenshot.png
+*.png
+*.jpg
+*.jpeg
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="de" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Döner Meister Nürnberg | Halal | Frisch vom Spieß</title>
+  <meta name="description" content="Döner Meister Nürnberg – Halal-zertifiziert, frisch vom Spieß. Online bestellen, 30-Min-Liefergarantie.">
+  <meta property="og:title" content="Döner Meister Nürnberg">
+  <meta property="og:description" content="Halal-zertifiziert. Frisch vom Spieß. 30-Min-Liefergarantie.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=1200&q=80">
+  <meta property="og:type" content="restaurant">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Döner Meister Nürnberg">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=1200&q=80">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"Restaurant",
+    "name":"Döner Meister",
+    "description":"Halal-zertifiziertes Döner-Restaurant in Nürnberg",
+    "address":{"@type":"PostalAddress","streetAddress":"Königstraße 42","addressLocality":"Nürnberg","postalCode":"90402","addressCountry":"DE"},
+    "telephone":"+49911123456","servesCuisine":["Turkish","Halal"],"priceRange":"€",
+    "openingHours":["Mo-Fr 10:00-23:00","Sa 10:00-24:00","Su 11:00-22:00"],
+    "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"523"}
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --orange:#FF6B35;--yellow:#FFD23F;--green:#28A745;
+      --dark:#2C1810;--white:#FFFFFF;--light:#F5F5F5;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Roboto',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+    h1,h2,h3,h4{font-family:'Poppins',sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-block;padding:14px 32px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+    .btn-primary{background:var(--green);color:var(--white)}
+    .btn-orange{background:var(--orange);color:var(--white)}
+    .btn-outline{background:transparent;border:2px solid var(--white);color:var(--white)}
+    .fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in.visible{opacity:1;transform:translateY(0)}
+
+    /* HEADER */
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:background .3s,padding .3s,box-shadow .3s}
+    .site-header.scrolled{background:rgba(44,24,16,.97);padding:10px 0;box-shadow:0 2px 20px rgba(0,0,0,.4)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white)}
+    .brand span{color:var(--orange)}
+    .site-nav{display:flex;align-items:center;gap:28px}
+    .site-nav a{font-weight:500;font-size:.95rem;color:rgba(255,255,255,.85);transition:color .2s;position:relative}
+    .site-nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .2s}
+    .site-nav a:hover{color:var(--white)}
+    .site-nav a:hover::after{transform:scaleX(1)}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .lang-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--white);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.85rem;font-family:'Roboto',sans-serif;transition:border-color .2s,background .2s}
+    .lang-btn:hover{border-color:var(--orange);background:rgba(255,107,53,.1)}
+    .cart-btn{background:var(--orange);border:none;color:var(--white);padding:8px 16px;border-radius:20px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:6px;transition:background .2s,transform .2s}
+    .cart-btn:hover{background:#e55a24}
+    .cart-count{background:var(--yellow);color:var(--dark);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+    .nav-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.6rem;cursor:pointer}
+
+    /* HERO */
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1920&q=80');background-size:cover;background-position:center;background-attachment:fixed;filter:brightness(.32)}
+    .hero-content{position:relative;z-index:1;max-width:700px;padding:120px 0 80px}
+    .badge-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:700;font-family:'Poppins',sans-serif}
+    .badge-halal{background:var(--green);color:var(--white)}
+    .badge-delivery{background:var(--yellow);color:var(--dark)}
+    .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:20px}
+    .hero h1 .highlight{color:var(--orange)}
+    .hero-sub{font-size:1.2rem;color:rgba(255,255,255,.85);margin-bottom:32px;line-height:1.6}
+    .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+    .social-proof{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .stars{color:var(--yellow);font-size:1.2rem}
+    .proof-text{font-size:.9rem;color:rgba(255,255,255,.8)}
+    .proof-text strong{color:var(--white)}
+
+    /* SECTIONS */
+    .section{padding:100px 0}
+    .section-label{display:inline-block;color:var(--orange);font-family:'Poppins',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+    .section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:16px;line-height:1.2}
+    .section-sub{color:rgba(255,255,255,.7);font-size:1.1rem;max-width:600px;line-height:1.7}
+
+    /* ÜBER UNS */
+    #about{background:#1a0e0a}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .about-img-wrap{position:relative}
+    .about-img{width:100%;height:450px;object-fit:cover;border-radius:20px}
+    .about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--orange);color:var(--white);width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;line-height:1.1;box-shadow:0 8px 24px rgba(255,107,53,.4)}
+    .about-badge .year{font-size:1.6rem}
+    .about-badge .year-label{font-size:.6rem;opacity:.9}
+    .about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+    .about-feature{display:flex;align-items:flex-start;gap:12px;padding:16px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+    .about-feature-icon{font-size:1.4rem;flex-shrink:0}
+    .about-feature-text{font-size:.9rem;color:rgba(255,255,255,.8);line-height:1.4}
+
+    /* SPEISEKARTE */
+    #menu{background:var(--dark)}
+    .menu-tabs{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+    .tab-btn{padding:10px 24px;border-radius:50px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.7);font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s}
+    .tab-btn:hover{border-color:var(--orange);color:var(--orange)}
+    .tab-btn.active{background:var(--orange);border-color:var(--orange);color:var(--white)}
+    .menu-panel{display:none}
+    .menu-panel.active{display:block}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+    .menu-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .menu-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+    .menu-card-img{width:100%;height:200px;object-fit:cover}
+    .menu-card-body{padding:20px}
+    .menu-card-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px}
+    .menu-card-desc{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:16px;line-height:1.5}
+    .menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+    .menu-card-price{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.3rem;color:var(--yellow)}
+    .add-to-cart{background:var(--orange);color:var(--white);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s}
+    .add-to-cart:hover{background:#e55a24;transform:scale(1.1)}
+
+    /* CART SIDEBAR */
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+    .cart-overlay.open{opacity:1;pointer-events:all}
+    .cart-sidebar{position:fixed;top:0;right:0;width:400px;max-width:100vw;height:100vh;background:#1a0e0a;z-index:2001;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.5)}
+    .cart-sidebar.open{transform:translateX(0)}
+    .cart-header{padding:24px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between}
+    .cart-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.3rem}
+    .cart-close{background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;opacity:.7;transition:opacity .2s}
+    .cart-close:hover{opacity:1}
+    .cart-items{flex:1;overflow-y:auto;padding:20px}
+    .cart-empty{text-align:center;padding:60px 20px;color:rgba(255,255,255,.4)}
+    .cart-empty-icon{font-size:4rem;margin-bottom:16px}
+    .cart-item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .cart-item-name{flex:1;font-weight:500;font-size:.95rem}
+    .cart-item-qty{display:flex;align-items:center;gap:10px}
+    .qty-btn{background:rgba(255,255,255,.1);border:none;color:var(--white);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:1rem;transition:background .2s}
+    .qty-btn:hover{background:var(--orange)}
+    .qty-num{font-family:'Poppins',sans-serif;font-weight:700;min-width:20px;text-align:center}
+    .cart-item-price{font-family:'Poppins',sans-serif;font-weight:700;color:var(--yellow);min-width:60px;text-align:right}
+    .cart-footer{padding:24px;border-top:1px solid rgba(255,255,255,.1)}
+    .cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .cart-total-label{color:rgba(255,255,255,.6);font-size:.9rem}
+    .cart-total-value{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;color:var(--yellow)}
+    .cart-delivery-note{font-size:.8rem;color:var(--green);margin-bottom:20px}
+    .cart-items::-webkit-scrollbar{width:4px}
+    .cart-items::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+
+    /* BESTELLUNG */
+    #order{background:#1a0e0a}
+    .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .plz-estimator{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);border-radius:16px;padding:24px;margin-bottom:32px}
+    .plz-title{font-family:'Poppins',sans-serif;font-weight:700;margin-bottom:16px}
+    .plz-input-row{display:flex;gap:12px}
+    .form-input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;color:var(--white);padding:12px 16px;font-family:'Roboto',sans-serif;font-size:1rem;outline:none;transition:border-color .2s;width:100%}
+    .form-input:focus{border-color:var(--orange)}
+    .form-input::placeholder{color:rgba(255,255,255,.3)}
+    textarea.form-input{resize:vertical}
+    .plz-result{margin-top:16px;padding:12px 16px;border-radius:10px;font-weight:500;display:none}
+    .order-form label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:rgba(255,255,255,.7)}
+    .form-group{margin-bottom:20px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .map-wrap{border-radius:16px;overflow:hidden;height:400px}
+    .map-wrap iframe{width:100%;height:100%;border:none}
+
+    /* GALERIE */
+    #gallery{background:var(--dark);overflow:hidden}
+    .gallery-slider-wrap{position:relative;overflow:hidden;border-radius:20px}
+    .gallery-track{display:flex;gap:16px;transition:transform .4s ease}
+    .gallery-slide{flex:0 0 calc(33.333% - 11px);height:260px;border-radius:16px;overflow:hidden}
+    .gallery-slide img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .gallery-slide:hover img{transform:scale(1.05)}
+    .slider-controls{display:flex;gap:12px;justify-content:center;margin-top:20px}
+    .slider-btn{background:rgba(255,255,255,.1);border:none;color:var(--white);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background .2s;display:flex;align-items:center;justify-content:center}
+    .slider-btn:hover{background:var(--orange)}
+    .reviews-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:2rem;margin-bottom:32px;text-align:center}
+    .testimonials-track-wrap{overflow:hidden}
+    .testimonials-track{display:flex;gap:24px;transition:transform .4s ease}
+    .testimonial-card{flex:0 0 calc(33.333% - 16px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px}
+    .testimonial-stars{color:var(--yellow);font-size:1.1rem;margin-bottom:12px}
+    .testimonial-text{font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:20px}
+    .testimonial-author{display:flex;align-items:center;gap:12px}
+    .testimonial-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover}
+    .testimonial-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem}
+    .testimonial-date{font-size:.8rem;color:rgba(255,255,255,.4)}
+
+    /* NEWSLETTER */
+    .newsletter-section{background:linear-gradient(135deg,var(--orange),#e04a1f);padding:80px 0}
+    .newsletter-inner{text-align:center;max-width:600px;margin:0 auto}
+    .newsletter-title{font-size:2.2rem;font-weight:800;margin-bottom:12px}
+    .newsletter-sub{font-size:1.1rem;opacity:.9;margin-bottom:32px}
+    .newsletter-form{display:flex;gap:12px;max-width:480px;margin:0 auto}
+    .newsletter-input{flex:1;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:50px;color:var(--white);padding:14px 24px;font-family:'Roboto',sans-serif;font-size:1rem;outline:none}
+    .newsletter-input::placeholder{color:rgba(255,255,255,.6)}
+
+    /* KONTAKT */
+    #contact{background:#1a0e0a}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+    .contact-info-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+    .contact-icon{width:48px;height:48px;background:rgba(255,107,53,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .contact-label{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:4px}
+    .contact-value{font-weight:500}
+    .hours-grid{display:grid;gap:8px;margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.08)}
+    .hours-row{display:flex;justify-content:space-between;font-size:.9rem;color:rgba(255,255,255,.7)}
+    .hours-row strong{color:var(--white)}
+    .hours-open{color:var(--green)}
+    .social-links{display:flex;gap:12px;margin-top:28px}
+    .social-link{width:44px;height:44px;background:rgba(255,255,255,.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:background .2s;cursor:pointer}
+    .social-link:hover{background:var(--orange)}
+    .contact-form-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:36px}
+    .contact-form-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;margin-bottom:24px}
+
+    /* FOOTER */
+    .site-footer{background:#150a05;padding:60px 0 30px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+    .footer-brand{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:16px}
+    .footer-brand span{color:var(--orange)}
+    .footer-desc{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.7;max-width:260px}
+    .footer-col-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:10px}
+    .footer-links a{font-size:.9rem;color:rgba(255,255,255,.6);transition:color .2s}
+    .footer-links a:hover{color:var(--orange)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-copy{font-size:.85rem;color:rgba(255,255,255,.35)}
+    .footer-demo-note{font-size:.8rem;background:rgba(255,211,63,.1);border:1px solid rgba(255,211,63,.2);color:var(--yellow);padding:4px 12px;border-radius:20px}
+
+    /* FAB */
+    .fab{position:fixed;bottom:32px;right:32px;z-index:900;background:var(--green);color:var(--white);border:none;padding:16px 28px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 32px rgba(40,167,69,.4);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;gap:8px}
+    .fab:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(40,167,69,.5)}
+
+    /* EXIT POPUP */
+    .popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+    .popup-overlay.open{opacity:1;pointer-events:all}
+    .popup-box{background:#1a0e0a;border:1px solid rgba(255,107,53,.3);border-radius:24px;padding:48px 40px;max-width:480px;width:90%;text-align:center;position:relative;transform:scale(.9);transition:transform .3s}
+    .popup-overlay.open .popup-box{transform:scale(1)}
+    .popup-close{position:absolute;top:16px;right:20px;background:none;border:none;color:rgba(255,255,255,.5);font-size:1.4rem;cursor:pointer;transition:color .2s}
+    .popup-close:hover{color:var(--white)}
+    .popup-emoji{font-size:3.5rem;margin-bottom:16px}
+    .popup-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:12px}
+    .popup-sub{color:rgba(255,255,255,.7);margin-bottom:28px;line-height:1.6}
+    .popup-code{background:rgba(255,107,53,.15);border:2px dashed var(--orange);border-radius:12px;padding:14px 24px;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:4px;color:var(--orange);margin-bottom:28px}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .about-grid,.order-grid,.contact-grid{grid-template-columns:1fr}
+      .about-img-wrap{order:-1}
+      .about-badge{right:20px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .gallery-slide{flex:0 0 calc(50% - 8px)}
+      .testimonial-card{flex:0 0 calc(50% - 12px)}
+    }
+    @media(max-width:600px){
+      .site-nav{display:none;position:fixed;top:0;left:0;right:0;background:rgba(44,24,16,.98);flex-direction:column;padding:80px 24px 40px;gap:20px;z-index:999}
+      .site-nav.open{display:flex}
+      .nav-toggle{display:block}
+      .header-actions .lang-btn{display:none}
+      .footer-grid{grid-template-columns:1fr}
+      .gallery-slide{flex:0 0 100%}
+      .testimonial-card{flex:0 0 100%}
+      .form-row{grid-template-columns:1fr}
+      .newsletter-form{flex-direction:column}
+      .hero-cta{flex-direction:column}
+      .fab{bottom:20px;right:20px;padding:12px 20px;font-size:.9rem}
+      .cart-sidebar{width:100vw}
+      .popup-box{padding:32px 24px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">Döner <span>Meister</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+      <a href="#about" data-de="Über Uns" data-en="About Us">Über Uns</a>
+      <a href="#menu" data-de="Speisekarte" data-en="Menu">Speisekarte</a>
+      <a href="#order" data-de="Bestellen" data-en="Order">Bestellen</a>
+      <a href="#gallery" data-de="Galerie" data-en="Gallery">Galerie</a>
+      <a href="#contact" data-de="Kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="lang-btn" aria-label="Sprache wechseln">EN</button>
+      <button class="cart-btn" id="cart-btn" aria-label="Warenkorb öffnen">
+        🛒 <span data-de="Warenkorb" data-en="Cart">Warenkorb</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content fade-in">
+      <div class="badge-row">
+        <span class="badge badge-halal">✓ Halal-zertifiziert</span>
+        <span class="badge badge-delivery">⚡ 30-Min Liefergarantie</span>
+      </div>
+      <h1>
+        <span data-de="Nürnbergs bester" data-en="Nuremberg's best">Nürnbergs bester</span><br>
+        <span class="highlight" data-de="Döner Meister" data-en="Döner Meister">Döner Meister</span>
+      </h1>
+      <p class="hero-sub" data-de="Frisch vom Spieß, täglich zubereitet. Echte Qualität, authentischer Geschmack – seit 2010 das Original in Nürnberg." data-en="Fresh off the spit, prepared daily. Real quality, authentic taste – the original in Nuremberg since 2010.">Frisch vom Spieß, täglich zubereitet. Echte Qualität, authentischer Geschmack – seit 2010 das Original in Nürnberg.</p>
+      <div class="hero-cta">
+        <a href="#order" class="btn btn-primary" data-de="🛵 Online Bestellen" data-en="🛵 Order Online">🛵 Online Bestellen</a>
+        <a href="#menu" class="btn btn-outline" data-de="Speisekarte ansehen" data-en="View Menu">Speisekarte ansehen</a>
+      </div>
+      <div class="social-proof">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text"><strong>4.9/5</strong> <span data-de="– Über 523 Bewertungen auf Google" data-en="– Over 523 reviews on Google">– Über 523 Bewertungen auf Google</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img class="about-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Döner Meister Restaurant" loading="lazy">
+        <div class="about-badge"><span class="year">2010</span><span class="year-label">SEIT</span></div>
+      </div>
+      <div class="fade-in">
+        <span class="section-label" data-de="Unsere Geschichte" data-en="Our Story">Unsere Geschichte</span>
+        <h2 class="section-title" data-de="Mehr als ein Döner.<br>Ein Versprechen." data-en="More than a döner.<br>A promise.">Mehr als ein Döner.<br>Ein Versprechen.</h2>
+        <p class="section-sub" data-de="Was 2010 mit einem kleinen Laden in der Nürnberger Altstadt begann, ist heute Nürnbergs bekanntestes Döner-Restaurant. Unser Geheimnis? Frische Zutaten, täglich geliefertes Fleisch vom Familienbetrieb und Rezepte, die wir nie kompromissbereit gemacht haben." data-en="What started in 2010 with a small shop in Nuremberg's old town is today Nuremberg's best-known döner restaurant. Our secret? Fresh ingredients, daily delivered meat from a family farm, and recipes we've never compromised.">Was 2010 mit einem kleinen Laden in der Nürnberger Altstadt begann, ist heute Nürnbergs bekanntestes Döner-Restaurant. Unser Geheimnis? Frische Zutaten, täglich geliefertes Fleisch vom Familienbetrieb und Rezepte, die wir nie kompromissbereit gemacht haben.</p>
+        <div class="about-features">
+          <div class="about-feature"><span class="about-feature-icon">🥩</span><span class="about-feature-text" data-de="Täglich frisches Fleisch vom Familienbetrieb" data-en="Daily fresh meat from family farm">Täglich frisches Fleisch vom Familienbetrieb</span></div>
+          <div class="about-feature"><span class="about-feature-icon">✅</span><span class="about-feature-text" data-de="100% Halal-zertifiziert und geprüft" data-en="100% Halal-certified and verified">100% Halal-zertifiziert und geprüft</span></div>
+          <div class="about-feature"><span class="about-feature-icon">🌿</span><span class="about-feature-text" data-de="Frisches Gemüse – täglich vom Markt" data-en="Fresh vegetables – daily from the market">Frisches Gemüse – täglich vom Markt</span></div>
+          <div class="about-feature"><span class="about-feature-icon">👨‍🍳</span><span class="about-feature-text" data-de="Hausgemachte Soßen nach Familienrezept" data-en="Homemade sauces from family recipe">Hausgemachte Soßen nach Familienrezept</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEISEKARTE -->
+<section class="section" id="menu">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="fade-in">
+      <span class="section-label" data-de="Was wir anbieten" data-en="What we offer">Was wir anbieten</span>
+      <h2 class="section-title" data-de="Unsere Speisekarte" data-en="Our Menu">Unsere Speisekarte</h2>
+    </div>
+    <div class="menu-tabs fade-in" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="classic" data-de="🥙 Klassiker" data-en="🥙 Classics">🥙 Klassiker</button>
+      <button class="tab-btn" role="tab" data-tab="veggi" data-de="🥗 Veggie" data-en="🥗 Veggie">🥗 Veggie</button>
+      <button class="tab-btn" role="tab" data-tab="boxen" data-de="🍱 Teller & Boxen" data-en="🍱 Plates & Boxes">🍱 Teller & Boxen</button>
+      <button class="tab-btn" role="tab" data-tab="getraenke" data-de="🥤 Getränke" data-en="🥤 Drinks">🥤 Getränke</button>
+      <button class="tab-btn" role="tab" data-tab="spezial" data-de="⭐ Spezialitäten" data-en="⭐ Specials">⭐ Spezialitäten</button>
+    </div>
+
+    <div class="menu-panel active" id="panel-classic">
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Döner Klassisch" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Döner Klassisch" data-en="Classic Döner">Döner Klassisch</h3>
+            <p class="menu-card-desc" data-de="Knuspriges Fladenbrot, saftiges Fleisch, frischer Salat, Tomate, Zwiebeln und hausgemachte Soße" data-en="Crispy flatbread, juicy meat, fresh lettuce, tomato, onions and homemade sauce">Knuspriges Fladenbrot, saftiges Fleisch, frischer Salat, Tomate, Zwiebeln und hausgemachte Soße</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">6,99 €</span>
+              <button class="add-to-cart" data-name="Döner Klassisch" data-price="6.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80" alt="Döner Groß" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Döner Groß" data-en="Large Döner">Döner Groß</h3>
+            <p class="menu-card-desc" data-de="Extra Fleisch, XXL-Brot, doppelt Salat – für den großen Hunger" data-en="Extra meat, XXL bread, double salad – for the big appetite">Extra Fleisch, XXL-Brot, doppelt Salat – für den großen Hunger</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">8,99 €</span>
+              <button class="add-to-cart" data-name="Döner Groß" data-price="8.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1606755456206-b25206cde27e?w=600&q=80" alt="Dürüm" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Dürüm Döner" data-en="Dürüm Wrap">Dürüm Döner</h3>
+            <p class="menu-card-desc" data-de="Dünn gerolltes Lavash-Brot, gefüllt mit Döner-Fleisch, Gemüse und Soße nach Wahl" data-en="Thinly rolled lavash bread, döner meat, vegetables and sauce of choice">Dünn gerolltes Lavash-Brot, gefüllt mit Döner-Fleisch, Gemüse und Soße nach Wahl</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">7,49 €</span>
+              <button class="add-to-cart" data-name="Dürüm Döner" data-price="7.49" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Lahmacun" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Lahmacun" data-en="Lahmacun">Lahmacun</h3>
+            <p class="menu-card-desc" data-de="Türkische Pizza mit würzigem Hackfleisch, frischen Kräutern und Zitronensaft" data-en="Turkish pizza with spiced minced meat, fresh herbs and lemon juice">Türkische Pizza mit würzigem Hackfleisch, frischen Kräutern und Zitronensaft</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">5,99 €</span>
+              <button class="add-to-cart" data-name="Lahmacun" data-price="5.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-veggi">
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Veggie Döner" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Veggie Döner" data-en="Veggie Döner">Veggie Döner</h3>
+            <p class="menu-card-desc" data-de="Gegrillter Halloumi, frisches Gemüse, Salate und Tzatziki im Fladenbrot" data-en="Grilled halloumi, fresh vegetables, salads and tzatziki in flatbread">Gegrillter Halloumi, frisches Gemüse, Salate und Tzatziki im Fladenbrot</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">6,49 €</span>
+              <button class="add-to-cart" data-name="Veggie Döner" data-price="6.49" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Falafel Box" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Falafel Box" data-en="Falafel Box">Falafel Box</h3>
+            <p class="menu-card-desc" data-de="Knusprige hausgemachte Falafel, Hummus, Salat, Tahini-Soße und Fladenbrot" data-en="Crispy homemade falafel, hummus, salad, tahini sauce and flatbread">Knusprige hausgemachte Falafel, Hummus, Salat, Tahini-Soße und Fladenbrot</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">9,99 €</span>
+              <button class="add-to-cart" data-name="Falafel Box" data-price="9.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-boxen">
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Döner Teller" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Döner Teller" data-en="Döner Plate">Döner Teller</h3>
+            <p class="menu-card-desc" data-de="Döner-Fleisch auf Reis oder Pommes, mit Salat, Tomaten und Soße nach Wahl" data-en="Döner meat on rice or fries, with salad, tomatoes and sauce of choice">Döner-Fleisch auf Reis oder Pommes, mit Salat, Tomaten und Soße nach Wahl</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">11,99 €</span>
+              <button class="add-to-cart" data-name="Döner Teller" data-price="11.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-getraenke">
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=600&q=80" alt="Ayran" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name">Ayran</h3>
+            <p class="menu-card-desc" data-de="Klassisches türkisches Joghurtgetränk, erfrischend und cremig" data-en="Classic Turkish yogurt drink, refreshing and creamy">Klassisches türkisches Joghurtgetränk, erfrischend und cremig</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">2,49 €</span>
+              <button class="add-to-cart" data-name="Ayran" data-price="2.49" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80" alt="Extra Soße" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Extra Soße" data-en="Extra Sauce">Extra Soße</h3>
+            <p class="menu-card-desc" data-de="Knoblauch, Kräuter oder Scharfe Soße – hausgemacht" data-en="Garlic, herb or spicy sauce – homemade">Knoblauch, Kräuter oder Scharfe Soße – hausgemacht</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">0,50 €</span>
+              <button class="add-to-cart" data-name="Extra Soße" data-price="0.50" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-spezial">
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <img class="menu-card-img" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Meister-Döner" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-name" data-de="Der Meister-Döner" data-en="The Master Döner">Der Meister-Döner</h3>
+            <p class="menu-card-desc" data-de="Unser Signature – XXL-Fleisch, alle Soßen, extra Käse, doppelt geröstet. Das Original." data-en="Our signature – XXL meat, all sauces, extra cheese, double toasted. The original.">Unser Signature – XXL-Fleisch, alle Soßen, extra Käse, doppelt geröstet. Das Original.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">12,99 €</span>
+              <button class="add-to-cart" data-name="Meister-Döner" data-price="12.99" aria-label="In den Warenkorb">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTELLUNG -->
+<section class="section" id="order">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px" class="fade-in">
+      <span class="section-label" data-de="Online Bestellen" data-en="Order Online">Online Bestellen</span>
+      <h2 class="section-title" data-de="Lieferung direkt zu dir" data-en="Delivery right to you">Lieferung direkt zu dir</h2>
+      <p class="section-sub" style="margin:0 auto" data-de="Bestelle online und wir liefern in unter 30 Minuten. Garantiert." data-en="Order online and we deliver in under 30 minutes. Guaranteed.">Bestelle online und wir liefern in unter 30 Minuten. Garantiert.</p>
+    </div>
+    <div class="order-grid">
+      <div class="fade-in">
+        <div class="plz-estimator">
+          <h3 class="plz-title" data-de="📍 Lieferzeit prüfen" data-en="📍 Check delivery time">📍 Lieferzeit prüfen</h3>
+          <div class="plz-input-row">
+            <input type="text" class="form-input" id="plz-input" placeholder="PLZ eingeben (z.B. 90402)" maxlength="5" inputmode="numeric" aria-label="Postleitzahl">
+            <button class="btn btn-orange" id="plz-check-btn" style="padding:12px 20px;border-radius:10px;white-space:nowrap" data-de="Prüfen" data-en="Check">Prüfen</button>
+          </div>
+          <div class="plz-result" id="plz-result"></div>
+        </div>
+        <form id="order-form" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label data-de="Vorname *" data-en="First Name *">Vorname *</label><input type="text" class="form-input" id="o-name" required placeholder="Max"></div>
+            <div class="form-group"><label data-de="Nachname *" data-en="Last Name *">Nachname *</label><input type="text" class="form-input" id="o-lastname" required placeholder="Mustermann"></div>
+          </div>
+          <div class="form-group"><label data-de="Lieferadresse *" data-en="Delivery address *">Lieferadresse *</label><input type="text" class="form-input" id="o-address" required placeholder="Straße, Hausnummer"></div>
+          <div class="form-row">
+            <div class="form-group"><label data-de="PLZ *" data-en="Postal code *">PLZ *</label><input type="text" class="form-input" id="o-plz" required placeholder="90402" maxlength="5"></div>
+            <div class="form-group"><label data-de="Telefon *" data-en="Phone *">Telefon *</label><input type="tel" class="form-input" id="o-phone" required placeholder="+49 151 ..."></div>
+          </div>
+          <div class="form-group"><label data-de="Anmerkungen (optional)" data-en="Notes (optional)">Anmerkungen (optional)</label><input type="text" class="form-input" id="o-notes" placeholder="z.B. 2. OG, kein Klingeln"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.1rem;padding:16px" data-de="🛵 Jetzt kostenpflichtig bestellen" data-en="🛵 Place order now">🛵 Jetzt kostenpflichtig bestellen</button>
+          <!-- TODO: Stripe integration – stripe.redirectToCheckout({ sessionId }) -->
+          <p style="text-align:center;margin-top:12px;font-size:.8rem;color:rgba(255,255,255,.4)" data-de="🔒 Demo – kein echtes Checkout" data-en="🔒 Demo – no real checkout">🔒 Demo – kein echtes Checkout</p>
+        </form>
+      </div>
+      <div class="fade-in">
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2593.5!2d11.0773!3d49.4521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479f57e1319b21ff%3A0x5d7e4f8d13bb4e14!2sK%C3%B6nigstra%C3%9Fe%2C+90402+N%C3%BCrnberg!5e0!3m2!1sde!2sde!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Döner Meister Nürnberg"></iframe>
+        </div>
+        <p style="text-align:center;margin-top:16px;color:rgba(255,255,255,.5);font-size:.9rem">📍 Königstraße 42, 90402 Nürnberg</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE & REVIEWS -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="fade-in">
+      <span class="section-label" data-de="Eindrücke" data-en="Impressions">Eindrücke</span>
+      <h2 class="section-title" data-de="Galerie & Bewertungen" data-en="Gallery & Reviews">Galerie & Bewertungen</h2>
+    </div>
+    <div class="gallery-slider-wrap fade-in">
+      <div class="gallery-track" id="gallery-track">
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=75" alt="Döner Spieß" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=75" alt="Döner Nahaufnahme" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1606755456206-b25206cde27e?w=600&q=75" alt="Grillspieß" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75" alt="Restaurant" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=75" alt="Frische Zutaten" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=75" alt="Teller" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=75" alt="Salat" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=75" alt="Essen" loading="lazy"></div>
+        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1628689469838-524a4a973b8e?w=600&q=75" alt="Spezialität" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="gallery-prev" aria-label="Zurück">←</button>
+      <button class="slider-btn" id="gallery-next" aria-label="Weiter">→</button>
+    </div>
+
+    <div style="margin-top:80px" class="fade-in">
+      <h3 class="reviews-title" data-de="Was unsere Kunden sagen" data-en="What our customers say">Was unsere Kunden sagen</h3>
+      <div class="testimonials-track-wrap">
+        <div class="testimonials-track" id="testimonials-track">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text" data-de="Bester Döner in ganz Nürnberg! Ich bin fast täglich hier – die Soßen sind einfach unschlagbar." data-en="Best döner in all of Nuremberg! I come almost daily – the sauces are simply unbeatable.">"Bester Döner in ganz Nürnberg! Ich bin fast täglich hier – die Soßen sind einfach unschlagbar."</p>
+            <div class="testimonial-author"><img class="testimonial-avatar" src="https://i.pravatar.cc/44?img=1" alt=""><div><div class="testimonial-name">Mehmet K.</div><div class="testimonial-date">vor 2 Tagen</div></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text" data-de="Der Meister-Döner ist ein absolutes Muss – einmal probiert, kann man nicht mehr aufhören!" data-en="The Master Döner is an absolute must – once you try it, you can't stop!">"Der Meister-Döner ist ein absolutes Muss – einmal probiert, kann man nicht mehr aufhören!"</p>
+            <div class="testimonial-author"><img class="testimonial-avatar" src="https://i.pravatar.cc/44?img=5" alt=""><div><div class="testimonial-name">Sarah W.</div><div class="testimonial-date">vor 1 Woche</div></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text" data-de="Lieferung in 22 Minuten! Das Essen war heiß, frisch und unfassbar lecker. Top!" data-en="Delivery in 22 minutes! The food was hot, fresh and incredibly delicious. Top!">"Lieferung in 22 Minuten! Das Essen war heiß, frisch und unfassbar lecker. Top!"</p>
+            <div class="testimonial-author"><img class="testimonial-avatar" src="https://i.pravatar.cc/44?img=8" alt=""><div><div class="testimonial-name">Jonas B.</div><div class="testimonial-date">vor 3 Tagen</div></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text" data-de="Als Veganerin hat mich die Falafel Box überzeugt. Absolut frisch, lecker und sättigend!" data-en="As a vegan the Falafel Box won me over. Absolutely fresh, delicious and filling!">"Als Veganerin hat mich die Falafel Box überzeugt. Absolut frisch, lecker und sättigend!"</p>
+            <div class="testimonial-author"><img class="testimonial-avatar" src="https://i.pravatar.cc/44?img=9" alt=""><div><div class="testimonial-name">Lena M.</div><div class="testimonial-date">vor 5 Tagen</div></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text" data-de="Seit Jahren unser Stamm-Döner. Die Qualität ist konstant hoch, das Team freundlich." data-en="Our regular döner for years. Quality consistently high, the team friendly.">"Seit Jahren unser Stamm-Döner. Die Qualität ist konstant hoch, das Team freundlich."</p>
+            <div class="testimonial-author"><img class="testimonial-avatar" src="https://i.pravatar.cc/44?img=12" alt=""><div><div class="testimonial-name">Fatima A.</div><div class="testimonial-date">vor 1 Woche</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls" style="margin-top:24px">
+        <button class="slider-btn" id="test-prev" aria-label="Zurück">←</button>
+        <button class="slider-btn" id="test-next" aria-label="Weiter">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner fade-in">
+      <h2 class="newsletter-title" data-de="🎁 Gratis-Döner für dich!" data-en="🎁 Free Döner for you!">🎁 Gratis-Döner für dich!</h2>
+      <p class="newsletter-sub" data-de="Trag dich ein und erhalte deinen ersten Döner gratis – plus exklusive Deals direkt ins Postfach." data-en="Sign up and get your first döner for free – plus exclusive deals to your inbox.">Trag dich ein und erhalte deinen ersten Döner gratis – plus exklusive Deals direkt ins Postfach.</p>
+      <form id="newsletter-form" novalidate>
+        <input type="email" class="newsletter-input" id="newsletter-email" placeholder="deine@email.de" required aria-label="E-Mail für Newsletter">
+        <button type="submit" class="btn" style="background:#2C1810;color:#fff;white-space:nowrap" data-de="Gratis Döner sichern →" data-en="Get free Döner →">Gratis Döner sichern →</button>
+      </form>
+      <!-- TODO: Mailchimp/ConvertKit API integration -->
+      <p style="margin-top:12px;font-size:.8rem;opacity:.7" data-de="Kein Spam, jederzeit abmeldbar. Demo – keine echte E-Mail." data-en="No spam, unsubscribe anytime. Demo – no real email.">Kein Spam, jederzeit abmeldbar. Demo – keine echte E-Mail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div style="margin-bottom:56px" class="fade-in">
+      <span class="section-label" data-de="Finde uns" data-en="Find us">Finde uns</span>
+      <h2 class="section-title" data-de="Kontakt & Anfahrt" data-en="Contact & Directions">Kontakt & Anfahrt</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label" data-de="Adresse" data-en="Address">Adresse</div><div class="contact-value">Königstraße 42, 90402 Nürnberg</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label" data-de="Telefon" data-en="Phone">Telefon</div><a href="tel:+49911123456" class="contact-value">+49 (0)911 12 34 56</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-label">WhatsApp</div><a href="https://wa.me/49911123456" class="contact-value">+49 (0)911 12 34 56</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-label">E-Mail</div><a href="mailto:info@doener-meister-nuernberg.de" class="contact-value">info@doener-meister-nuernberg.de</a></div>
+        </div>
+        <div class="hours-grid">
+          <div class="hours-row"><strong data-de="Mo – Fr" data-en="Mon – Fri">Mo – Fr</strong><span>10:00 – 23:00</span></div>
+          <div class="hours-row hours-open"><strong data-de="Sa" data-en="Sat">Sa</strong><span>10:00 – 24:00 ● <span data-de="Heute geöffnet" data-en="Open today">Heute geöffnet</span></span></div>
+          <div class="hours-row"><strong data-de="So" data-en="Sun">So</strong><span>11:00 – 22:00</span></div>
+        </div>
+        <div class="social-links">
+          <a class="social-link" href="#" aria-label="Instagram">📸</a>
+          <a class="social-link" href="#" aria-label="Facebook">👥</a>
+          <a class="social-link" href="#" aria-label="TikTok">🎵</a>
+          <a class="social-link" href="#" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap fade-in">
+        <h3 class="contact-form-title" data-de="Nachricht senden" data-en="Send a message">Nachricht senden</h3>
+        <form id="contact-form" novalidate>
+          <div class="form-group"><label style="display:block;font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px" data-de="Name *" data-en="Name *">Name *</label><input type="text" class="form-input" id="c-name" required placeholder="Dein Name"></div>
+          <div class="form-group"><label style="display:block;font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px" data-de="E-Mail *" data-en="E-Mail *">E-Mail *</label><input type="email" class="form-input" id="c-email" required placeholder="deine@email.de"></div>
+          <div class="form-group" style="margin-bottom:24px"><label style="display:block;font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px" data-de="Nachricht *" data-en="Message *">Nachricht *</label><textarea class="form-input" id="c-msg" rows="4" required placeholder="Deine Nachricht..."></textarea></div>
+          <button type="submit" class="btn btn-orange" style="width:100%" data-de="Nachricht senden" data-en="Send message">Nachricht senden</button>
+          <!-- TODO: EmailJS / Formspree integration -->
+          <p style="text-align:center;margin-top:10px;font-size:.78rem;color:rgba(255,255,255,.3)" data-de="Demo – kein echtes Formular" data-en="Demo – no real form">Demo – kein echtes Formular</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Döner <span>Meister</span></div>
+        <p class="footer-desc" data-de="Nürnbergs authentischstes Döner-Restaurant seit 2010. Halal-zertifiziert, täglich frisch, immer mit Herz." data-en="Nuremberg's most authentic döner restaurant since 2010. Halal-certified, daily fresh, always with heart.">Nürnbergs authentischstes Döner-Restaurant seit 2010. Halal-zertifiziert, täglich frisch, immer mit Herz.</p>
+        <div class="social-links" style="margin-top:20px">
+          <a class="social-link" href="#" aria-label="Instagram">📸</a>
+          <a class="social-link" href="#" aria-label="Facebook">👥</a>
+          <a class="social-link" href="#" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-de="Navigation" data-en="Navigation">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#about" data-de="Über Uns" data-en="About Us">Über Uns</a></li>
+          <li><a href="#menu" data-de="Speisekarte" data-en="Menu">Speisekarte</a></li>
+          <li><a href="#order" data-de="Online Bestellen" data-en="Order Online">Online Bestellen</a></li>
+          <li><a href="#gallery" data-de="Galerie" data-en="Gallery">Galerie</a></li>
+          <li><a href="#contact" data-de="Kontakt" data-en="Contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-de="Rechtliches" data-en="Legal">Rechtliches</div>
+        <ul class="footer-links">
+          <li><a href="#" data-de="Impressum" data-en="Imprint">Impressum</a></li>
+          <li><a href="#" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a></li>
+          <li><a href="#" data-de="AGB" data-en="Terms">AGB</a></li>
+          <li><a href="#" data-de="Cookie-Richtlinie" data-en="Cookie Policy">Cookie-Richtlinie</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-de="Kontakt" data-en="Contact">Kontakt</div>
+        <ul class="footer-links">
+          <li>Königstraße 42</li>
+          <li>90402 Nürnberg</li>
+          <li><a href="tel:+49911123456">+49 (0)911 12 34 56</a></li>
+          <li><a href="mailto:info@doener-meister-nuernberg.de">info@doener-meister.de</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Döner Meister Nürnberg. <span data-de="Alle Rechte vorbehalten." data-en="All rights reserved.">Alle Rechte vorbehalten.</span></p>
+      <span class="footer-demo-note" data-de="⚡ Demo-Website – erstellt mit Claude Code" data-en="⚡ Demo website – built with Claude Code">⚡ Demo-Website – erstellt mit Claude Code</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<button class="fab" id="fab-order" aria-label="Jetzt bestellen">
+  🛵 <span data-de="Jetzt bestellen" data-en="Order now">Jetzt bestellen</span>
+</button>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar" aria-label="Warenkorb" role="complementary">
+  <div class="cart-header">
+    <h2 class="cart-title">🛒 <span data-de="Warenkorb" data-en="Cart">Warenkorb</span></h2>
+    <button class="cart-close" id="cart-close" aria-label="Warenkorb schließen">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty" id="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p data-de="Dein Warenkorb ist leer." data-en="Your cart is empty.">Dein Warenkorb ist leer.</p>
+      <p style="margin-top:8px;font-size:.85rem" data-de="Füge Gerichte aus der Speisekarte hinzu." data-en="Add dishes from the menu.">Füge Gerichte aus der Speisekarte hinzu.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row"><span class="cart-total-label" data-de="Zwischensumme" data-en="Subtotal">Zwischensumme</span><span id="cart-subtotal">0,00 €</span></div>
+    <div class="cart-total-row"><span class="cart-total-label" data-de="Lieferung" data-en="Delivery">Lieferung</span><span style="color:var(--green);font-weight:700" data-de="Gratis" data-en="Free">Gratis</span></div>
+    <div class="cart-total-row" style="margin-top:8px"><span style="font-family:'Poppins',sans-serif;font-weight:700" data-de="Gesamt" data-en="Total">Gesamt</span><span class="cart-total-value" id="cart-total">0,00 €</span></div>
+    <p class="cart-delivery-note" data-de="✓ Kostenlose Lieferung – 30-Min-Garantie" data-en="✓ Free delivery – 30 min guarantee">✓ Kostenlose Lieferung – 30-Min-Garantie</p>
+    <button class="btn btn-primary" style="width:100%" id="cart-to-order" data-de="Zur Bestellung →" data-en="Proceed to order →">Zur Bestellung →</button>
+  </div>
+</aside>
+
+<!-- EXIT INTENT POPUP -->
+<div class="popup-overlay" id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+  <div class="popup-box">
+    <button class="popup-close" id="popup-close" aria-label="Schließen">✕</button>
+    <div class="popup-emoji">😮</div>
+    <h2 class="popup-title" id="popup-title"><span data-de="Warte! 10% Rabatt" data-en="Wait! 10% discount">Warte! 10% Rabatt</span> <span style="color:var(--orange)">für dich!</span></h2>
+    <p class="popup-sub" data-de="Bestell jetzt und spare 10% auf deine erste Bestellung. Nur heute gültig!" data-en="Order now and save 10% on your first order. Valid today only!">Bestell jetzt und spare 10% auf deine erste Bestellung. Nur heute gültig!</p>
+    <div class="popup-code">MEISTER10</div>
+    <button class="btn btn-primary" style="width:100%;margin-bottom:12px" id="popup-cta" data-de="Jetzt einlösen →" data-en="Redeem now →">Jetzt einlösen →</button>
+    <button id="popup-dismiss" style="background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:.85rem" data-de="Nein danke, ich zahle lieber voll" data-en="No thanks, I prefer to pay full price">Nein danke, ich zahle lieber voll</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// STATE
+var cart = [];
+var lang = 'de';
+var galleryIdx = 0;
+var testIdx = 0;
+var popupShown = false;
+
+// HEADER SCROLL
+var header = document.getElementById('site-header');
+window.addEventListener('scroll', function(){
+  header.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+// HAMBURGER
+var navToggle = document.getElementById('nav-toggle');
+var siteNav = document.getElementById('site-nav');
+navToggle.addEventListener('click', function(){
+  var open = siteNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.textContent = open ? '✕' : '☰';
+});
+siteNav.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){
+    siteNav.classList.remove('open');
+    navToggle.textContent = '☰';
+    navToggle.setAttribute('aria-expanded','false');
+  });
+});
+
+// FADE-IN
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.fade-in').forEach(function(el){ io.observe(el); });
+
+// CART
+function fmtPrice(v){ return v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'; }
+
+function renderCart(){
+  var count = cart.reduce(function(s,i){return s+i.qty;},0);
+  var total = cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+  document.getElementById('cart-count').textContent = count;
+  var list = document.getElementById('cart-items-list');
+  var empty = document.getElementById('cart-empty');
+  var footer = document.getElementById('cart-footer');
+  if(cart.length===0){
+    list.innerHTML=''; list.appendChild(empty);
+    empty.style.display=''; footer.style.display='none'; return;
+  }
+  empty.style.display='none'; footer.style.display='';
+  document.getElementById('cart-subtotal').textContent = fmtPrice(total);
+  document.getElementById('cart-total').textContent = fmtPrice(total);
+  list.innerHTML='';
+  cart.forEach(function(item,idx){
+    var div=document.createElement('div'); div.className='cart-item';
+    div.innerHTML='<span class="cart-item-name">'+item.name+'</span>'
+      +'<div class="cart-item-qty">'
+      +'<button class="qty-btn" data-idx="'+idx+'" data-d="-1" aria-label="Weniger">−</button>'
+      +'<span class="qty-num">'+item.qty+'</span>'
+      +'<button class="qty-btn" data-idx="'+idx+'" data-d="1" aria-label="Mehr">+</button>'
+      +'</div>'
+      +'<span class="cart-item-price">'+fmtPrice(item.price*item.qty)+'</span>';
+    list.appendChild(div);
+  });
+  list.querySelectorAll('.qty-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var i=+btn.dataset.idx, d=+btn.dataset.d;
+      cart[i].qty+=d;
+      if(cart[i].qty<=0) cart.splice(i,1);
+      renderCart();
+    });
+  });
+}
+
+document.querySelectorAll('.add-to-cart').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var name=btn.dataset.name, price=parseFloat(btn.dataset.price);
+    var ex=cart.find(function(i){return i.name===name;});
+    if(ex) ex.qty++; else cart.push({name:name,price:price,qty:1});
+    renderCart();
+    var cb=document.getElementById('cart-btn');
+    cb.style.transform='scale(1.15)';
+    setTimeout(function(){cb.style.transform='';},200);
+  });
+});
+
+function openCart(){ document.getElementById('cart-sidebar').classList.add('open'); document.getElementById('cart-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ document.getElementById('cart-sidebar').classList.remove('open'); document.getElementById('cart-overlay').classList.remove('open'); document.body.style.overflow=''; }
+
+document.getElementById('cart-btn').addEventListener('click',openCart);
+document.getElementById('cart-close').addEventListener('click',closeCart);
+document.getElementById('cart-overlay').addEventListener('click',closeCart);
+document.getElementById('cart-to-order').addEventListener('click',function(){ closeCart(); document.getElementById('order').scrollIntoView({behavior:'smooth'}); });
+
+// MENU TABS
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.menu-panel').forEach(function(p){p.classList.remove('active');});
+    btn.classList.add('active');
+    var panel=document.getElementById('panel-'+btn.dataset.tab);
+    panel.classList.add('active');
+    panel.querySelectorAll('.fade-in').forEach(function(el){ io.observe(el); });
+  });
+});
+
+// PLZ ESTIMATOR
+var plzMap={
+  '90402':15,'90403':18,'90404':20,'90405':22,'90406':25,'90408':28,
+  '90409':20,'90410':18,'90411':22,'90419':25,'90425':20,'90427':22,
+  '90429':18,'90431':25,'90439':28,'90441':30,'90443':28,'90449':25,
+  '90451':22,'90453':25,'90455':28,'90459':22,'90461':20,'90462':18,
+  '90463':20,'90465':22,'90467':25,'90469':28,'90471':25,'90473':28,
+  '90475':30,'90478':25,'90480':20,'90482':22,'90489':28,'90491':30,
+  '90513':28,'90522':30
+};
+function checkPLZ(){
+  var plz=document.getElementById('plz-input').value.trim();
+  var res=document.getElementById('plz-result');
+  var t=plzMap[plz];
+  res.style.display='block';
+  if(t){
+    res.style.cssText='display:block;padding:12px 16px;border-radius:10px;background:rgba(40,167,69,.15);border:1px solid rgba(40,167,69,.3);color:var(--green);font-weight:500';
+    res.textContent= lang==='de' ? '✓ Wir liefern zu dir! Geschätzte Zeit: '+t+'–'+(t+5)+' Minuten' : '✓ We deliver to you! Estimated time: '+t+'–'+(t+5)+' minutes';
+  } else if(plz.length===5){
+    res.style.cssText='display:block;padding:12px 16px;border-radius:10px;background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;font-weight:500';
+    res.textContent= lang==='de' ? '✗ Leider liefern wir nicht in deine PLZ. Hol gerne selbst ab!' : '✗ We don\'t deliver to your area. Feel free to pick up!';
+  } else {
+    res.style.cssText='display:block;padding:12px 16px;border-radius:10px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:var(--orange);font-weight:500';
+    res.textContent= lang==='de' ? 'Bitte gib eine gültige 5-stellige PLZ ein.' : 'Please enter a valid 5-digit postal code.';
+  }
+}
+document.getElementById('plz-check-btn').addEventListener('click',checkPLZ);
+document.getElementById('plz-input').addEventListener('keydown',function(e){ if(e.key==='Enter') checkPLZ(); });
+
+// GALLERY SLIDER
+var galleryTotal=9;
+function getVis(){ return window.innerWidth<=600?1:window.innerWidth<=900?2:3; }
+function slideGallery(dir){
+  var vis=getVis(), max=galleryTotal-vis;
+  galleryIdx=Math.max(0,Math.min(max,galleryIdx+dir));
+  var track=document.getElementById('gallery-track');
+  var w=track.children[0].offsetWidth+16;
+  track.style.transform='translateX(-'+(galleryIdx*w)+'px)';
+}
+document.getElementById('gallery-prev').addEventListener('click',function(){slideGallery(-1);});
+document.getElementById('gallery-next').addEventListener('click',function(){slideGallery(1);});
+setInterval(function(){
+  var vis=getVis();
+  if(galleryIdx>=galleryTotal-vis) galleryIdx=-1;
+  slideGallery(1);
+},4000);
+
+// TESTIMONIALS SLIDER
+function getVisT(){ return window.innerWidth<=600?1:window.innerWidth<=900?2:3; }
+function slideTest(dir){
+  var track=document.getElementById('testimonials-track');
+  var cards=track.children.length, vis=getVisT(), max=cards-vis;
+  testIdx=Math.max(0,Math.min(max,testIdx+dir));
+  var w=track.children[0].offsetWidth+24;
+  track.style.transform='translateX(-'+(testIdx*w)+'px)';
+}
+document.getElementById('test-prev').addEventListener('click',function(){slideTest(-1);});
+document.getElementById('test-next').addEventListener('click',function(){slideTest(1);});
+
+// LANGUAGE SWITCHER
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.getElementById('lang-btn').textContent=lang==='de'?'EN':'DE';
+  document.querySelectorAll('[data-'+lang+']').forEach(function(el){
+    var txt=el.getAttribute('data-'+lang);
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=txt;
+    else el.innerHTML=txt;
+  });
+}
+document.getElementById('lang-btn').addEventListener('click',function(){
+  lang=lang==='de'?'en':'de';
+  applyLang();
+});
+
+// EXIT INTENT POPUP
+document.addEventListener('mouseleave',function(e){
+  if(e.clientY<=0&&!popupShown){ popupShown=true; document.getElementById('exit-popup').classList.add('open'); }
+});
+function closePopup(){ document.getElementById('exit-popup').classList.remove('open'); }
+document.getElementById('popup-close').addEventListener('click',closePopup);
+document.getElementById('popup-dismiss').addEventListener('click',closePopup);
+document.getElementById('exit-popup').addEventListener('click',function(e){ if(e.target===this) closePopup(); });
+document.getElementById('popup-cta').addEventListener('click',function(){ closePopup(); document.getElementById('order').scrollIntoView({behavior:'smooth'}); });
+
+// KEYBOARD NAV
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closePopup(); closeCart(); }});
+
+// FAB
+document.getElementById('fab-order').addEventListener('click',function(){ document.getElementById('order').scrollIntoView({behavior:'smooth'}); });
+
+// FORMS
+document.getElementById('order-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(cart.length===0){ alert(lang==='de'?'Dein Warenkorb ist leer! Bitte füge zuerst Gerichte hinzu.':'Your cart is empty! Please add dishes first.'); return; }
+  // TODO: Stripe integration – createCheckoutSession(cart, formData) then stripe.redirectToCheckout()
+  alert(lang==='de'?'✓ Demo: Bestellung erhalten! In der Produktionsversion öffnet jetzt Stripe.':'✓ Demo: Order received! In production, Stripe would open now.');
+  cart=[]; renderCart(); e.target.reset();
+});
+
+document.getElementById('contact-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  // TODO: EmailJS / Formspree integration
+  alert(lang==='de'?'✓ Danke für deine Nachricht! Wir melden uns bald.':'✓ Thank you! We\'ll be in touch soon.');
+  e.target.reset();
+});
+
+document.getElementById('newsletter-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var email=document.getElementById('newsletter-email').value;
+  // TODO: Mailchimp / ConvertKit API
+  alert(lang==='de'?'✓ Super! Dein Gratis-Döner-Code kommt per E-Mail an '+email+'.':'✓ Great! Your free döner code is coming to '+email+'.');
+  e.target.reset();
+});
+
+// INIT
+renderCart();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berliner Grillhaus | Frischer Döner</title>
+  <meta name="description" content="Berliner Grillhaus - Frischer Döner, saftiges Fleisch und hausgemachte Soßen. Jetzt bestellen oder vorbeikommen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Berliner <span>Grillhaus</span></a>
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+      <nav class="site-nav">
+        <a href="#menu">Speisekarte</a>
+        <a href="#about">Über uns</a>
+        <a href="#hours">Öffnungszeiten</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Frisch vom Spieß</p>
+          <h1>Dein Lieblingsdöner in der Stadt</h1>
+          <p class="hero-text">
+            Knuspriges Brot, saftiges Fleisch, frischer Salat und unsere legendären hausgemachten Soßen.
+            Schnell, lecker und immer frisch zubereitet.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+493012345678">Jetzt anrufen</a>
+            <a class="btn btn-secondary" href="#menu">Speisekarte ansehen</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Heute im Angebot</h2>
+          <ul>
+            <li>Döner im Brot <strong>6,50 EUR</strong></li>
+            <li>Dürüm Döner <strong>7,50 EUR</strong></li>
+            <li>Falafel Teller <strong>9,50 EUR</strong></li>
+          </ul>
+          <p>Nur bis 16:00 Uhr</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <h2>Unsere Speisekarte</h2>
+        <div class="menu-grid">
+          <article class="card">
+            <h3>Döner Klassiker</h3>
+            <p>Döner Brot, Dürüm, Lahmacun mit Fleisch oder vegetarisch.</p>
+            <span>ab 6,50 EUR</span>
+          </article>
+          <article class="card">
+            <h3>Tellergerichte</h3>
+            <p>Mit Reis oder Pommes, Salat und Soße nach Wahl.</p>
+            <span>ab 10,50 EUR</span>
+          </article>
+          <article class="card">
+            <h3>Veggie & Falafel</h3>
+            <p>Hausgemachte Falafel, Halloumi und frische Gemüseoptionen.</p>
+            <span>ab 6,90 EUR</span>
+          </article>
+          <article class="card">
+            <h3>Extras</h3>
+            <p>Pommes, Ayran, Baklava und weitere Beilagen.</p>
+            <span>ab 2,50 EUR</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div>
+          <h2>Über Berliner Grillhaus</h2>
+          <p>
+            Seit 2012 stehen wir für echte Qualität: täglich frische Zutaten, selbstgemachte Soßen
+            und freundlicher Service. Bei uns bekommst du Döner, der satt und glücklich macht.
+          </p>
+        </div>
+        <div class="feature-list">
+          <div>100% frische Zutaten</div>
+          <div>Hausgemachte Knoblauch-, Kräuter- und Scharfsoße</div>
+          <div>Vegetarische und vegane Optionen</div>
+          <div>Abholung und Lieferung</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="section">
+      <div class="container">
+        <h2>Öffnungszeiten</h2>
+        <div class="hours-card">
+          <p><strong>Montag - Donnerstag:</strong> 11:00 - 22:00</p>
+          <p><strong>Freitag - Samstag:</strong> 11:00 - 01:00</p>
+          <p><strong>Sonntag:</strong> 12:00 - 22:00</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div>
+          <h2>Kontakt</h2>
+          <p>Musterstraße 12, 10115 Berlin</p>
+          <p>Telefon: <a href="tel:+493012345678">+49 30 12345678</a></p>
+          <p>E-Mail: <a href="mailto:info@berlinergrillhaus.de">info@berlinergrillhaus.de</a></p>
+        </div>
+        <form class="contact-form">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Dein Name">
+
+          <label for="message">Nachricht</label>
+          <textarea id="message" rows="4" placeholder="Deine Nachricht"></textarea>
+
+          <button type="submit" class="btn btn-primary">Nachricht senden</button>
+          <p class="form-note">Dies ist ein Demo-Formular ohne Versand.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Berliner Grillhaus. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
